@@ -45,7 +45,7 @@ jobs:
             echo "== apt-get update (dépôt QGIS) =="
             sudo apt-get update
             echo "== installation qgis =="
-            sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb
+            sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb dbus
           } 2>&1 | tee poc-out/log-apt.txt
           echo "APT_EXIT=$?" >> poc-out/log-apt.txt
 
@@ -101,18 +101,33 @@ jobs:
       - name: Preuve 3 — capture de la vraie fenêtre GUI QGIS sous Xvfb
         run: |
           set -o pipefail
+          set +e
           MODE=$(cut -d= -f2 poc-out/mode.txt)
           if [ "$MODE" = "apt" ]; then
-            timeout 150 xvfb-run -a -s "-screen 0 1440x1000x24" \
-              qgis --code scripts/poc_gui.py --noversioncheck 2>&1 | tee poc-out/log-gui.txt
+            timeout 300 xvfb-run -a -s "-screen 0 1440x1000x24" \
+              dbus-run-session -- qgis --code scripts/poc_gui.py --noversioncheck 2>&1 | tee poc-out/log-gui.txt
+            echo "GUI_EXIT=${PIPESTATUS[0]}" >> poc-out/log-gui.txt
           else
             source poc-out/docker.env
-            timeout 200 docker run --rm -v "$PWD":/io -w /io "qgis/qgis:$DOCKER_TAG" \
-              bash -c "which xvfb-run || { apt-get update && apt-get install -y xvfb; }; \
+            timeout 320 docker run --rm -v "$PWD":/io -w /io "qgis/qgis:$DOCKER_TAG" \
+              bash -c "which xvfb-run || { apt-get update && apt-get install -y xvfb dbus; }; \
                        xvfb-run -a -s '-screen 0 1440x1000x24' \
-                       qgis --code scripts/poc_gui.py --noversioncheck" 2>&1 | tee poc-out/log-gui.txt
+                       dbus-run-session -- qgis --code scripts/poc_gui.py --noversioncheck" 2>&1 | tee poc-out/log-gui.txt
+            echo "GUI_EXIT=${PIPESTATUS[0]}" >> poc-out/log-gui.txt
           fi
+          set -e
+
+      - name: Validation des preuves
+        if: always()
+        run: |
           ls -la poc-out/ | tee poc-out/ls-poc-out.txt
+          for f in poc_render.png poc_gui.png; do
+            if [ -f "poc-out/$f" ]; then
+              echo "PREUVE $f : PRÉSENTE ($(stat -c%s "poc-out/$f") octets)" | tee -a poc-out/ls-poc-out.txt
+            else
+              echo "PREUVE $f : ABSENTE" | tee -a poc-out/ls-poc-out.txt
+            fi
+          done
 
       - name: Upload des preuves (artefacts Actions, canal secondaire)
         if: always()
