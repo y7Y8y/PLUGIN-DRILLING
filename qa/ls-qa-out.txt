@@ -1,29 +1,245 @@
-total 3336
-drwxr-xr-x 2 runner runner    4096 Dec 31 23:18 .
-drwxr-xr-x 9 runner runner    4096 Dec 31 23:17 ..
--rw-r--r-- 1 runner runner 1162325 Dec 31 23:18 DrillMaster-2.9.409.zip
--rw-r--r-- 1 runner runner       0 Dec 31 23:18 ls-qa-out.txt
--rw-r--r-- 1 runner runner  235311 Dec 31 23:17 qa_01_after_initGui.png
--rw-r--r-- 1 runner runner  298622 Dec 31 23:17 qa_02_dock_open.png
--rw-r--r-- 1 runner runner  235311 Dec 31 23:17 qa_03_dock_hidden.png
--rw-r--r-- 1 runner runner  298622 Dec 31 23:18 qa_04_dock_reopened.png
--rw-r--r-- 1 runner runner  271253 Dec 31 23:18 qa_05_about_dialog.png
--rw-r--r-- 1 runner runner  229567 Dec 31 23:18 qa_06_res_1024x768.png
--rw-r--r-- 1 runner runner  219077 Dec 31 23:18 qa_07_res_1920x1080.png
--rw-r--r-- 1 runner runner  200949 Dec 31 23:18 qa_08_after_unload.png
--rw-r--r-- 1 runner runner  219077 Dec 31 23:18 qa_09_after_reload.png
--rw-r--r-- 1 runner runner    2122 Dec 31 23:18 qa_gui.log
--rw-r--r-- 1 runner runner    3298 Dec 31 23:18 qa_gui_report.json
--rw-r--r-- 1 runner runner    4397 Dec 31 23:17 qa_headless.log
-CAPTURE qa_01_after_initGui.png: 235311 octets
-CAPTURE qa_02_dock_open.png: 298622 octets
-CAPTURE qa_03_dock_hidden.png: 235311 octets
-CAPTURE qa_04_dock_reopened.png: 298622 octets
-CAPTURE qa_05_about_dialog.png: 271253 octets
-CAPTURE qa_06_res_1024x768.png: 229567 octets
-CAPTURE qa_07_res_1920x1080.png: 219077 octets
-CAPTURE qa_08_after_unload.png: 200949 octets
-CAPTURE qa_09_after_reload.png: 219077 octets
+qa-out/:
+total 1180
+drwxr-xr-x 5 runner runner    4096 Dec 31 23:25 .
+drwxr-xr-x 9 runner runner    4096 Dec 31 23:21 ..
+-rw-r--r-- 1 runner runner 1162325 Dec 31 23:25 DrillMaster-2.9.409.zip
+-rw-r--r-- 1 runner runner       0 Dec 31 23:25 ls-qa-out.txt
+-rw-r--r-- 1 runner runner     163 Dec 31 23:25 qa_gui.log
+-rw-r--r-- 1 runner runner    1939 Dec 31 23:24 qa_gui_1024x768.log
+-rw-r--r-- 1 runner runner    1948 Dec 31 23:23 qa_gui_1440x1000.log
+-rw-r--r-- 1 runner runner    1948 Dec 31 23:25 qa_gui_1920x1080.log
+-rw-r--r-- 1 runner runner    4397 Dec 31 23:21 qa_headless.log
+drwxr-xr-x 2 runner runner    4096 Dec 31 23:24 res_1024x768
+drwxr-xr-x 2 runner runner    4096 Dec 31 23:23 res_1440x1000
+drwxr-xr-x 2 runner runner    4096 Dec 31 23:25 res_1920x1080
+
+qa-out/res_1024x768:
+total 1556
+drwxr-xr-x 2 runner runner   4096 Dec 31 23:24 .
+drwxr-xr-x 5 runner runner   4096 Dec 31 23:25 ..
+-rw-r--r-- 1 runner runner 157954 Dec 31 23:23 qa_01_after_initGui.png
+-rw-r--r-- 1 runner runner 216533 Dec 31 23:23 qa_02_dock_open.png
+-rw-r--r-- 1 runner runner 157954 Dec 31 23:23 qa_03_dock_hidden.png
+-rw-r--r-- 1 runner runner 216533 Dec 31 23:23 qa_04_dock_reopened.png
+-rw-r--r-- 1 runner runner 217280 Dec 31 23:23 qa_05_about_dialog.png
+-rw-r--r-- 1 runner runner 201249 Dec 31 23:23 qa_06_resize_80pct.png
+-rw-r--r-- 1 runner runner 194219 Dec 31 23:24 qa_08_after_unload.png
+-rw-r--r-- 1 runner runner 201249 Dec 31 23:24 qa_09_after_reload.png
+-rw-r--r-- 1 runner runner   3003 Dec 31 23:24 qa_gui_report.json
+
+qa-out/res_1440x1000:
+total 2044
+drwxr-xr-x 2 runner runner   4096 Dec 31 23:23 .
+drwxr-xr-x 5 runner runner   4096 Dec 31 23:25 ..
+-rw-r--r-- 1 runner runner 235311 Dec 31 23:22 qa_01_after_initGui.png
+-rw-r--r-- 1 runner runner 298622 Dec 31 23:22 qa_02_dock_open.png
+-rw-r--r-- 1 runner runner 235311 Dec 31 23:22 qa_03_dock_hidden.png
+-rw-r--r-- 1 runner runner 298622 Dec 31 23:22 qa_04_dock_reopened.png
+-rw-r--r-- 1 runner runner 271253 Dec 31 23:22 qa_05_about_dialog.png
+-rw-r--r-- 1 runner runner 248548 Dec 31 23:22 qa_06_resize_80pct.png
+-rw-r--r-- 1 runner runner 231556 Dec 31 23:22 qa_08_after_unload.png
+-rw-r--r-- 1 runner runner 248548 Dec 31 23:22 qa_09_after_reload.png
+-rw-r--r-- 1 runner runner   3004 Dec 31 23:23 qa_gui_report.json
+
+qa-out/res_1920x1080:
+total 2308
+drwxr-xr-x 2 runner runner   4096 Dec 31 23:25 .
+drwxr-xr-x 5 runner runner   4096 Dec 31 23:25 ..
+-rw-r--r-- 1 runner runner 258554 Dec 31 23:24 qa_01_after_initGui.png
+-rw-r--r-- 1 runner runner 322838 Dec 31 23:24 qa_02_dock_open.png
+-rw-r--r-- 1 runner runner 258554 Dec 31 23:24 qa_03_dock_hidden.png
+-rw-r--r-- 1 runner runner 322838 Dec 31 23:24 qa_04_dock_reopened.png
+-rw-r--r-- 1 runner runner 293815 Dec 31 23:25 qa_05_about_dialog.png
+-rw-r--r-- 1 runner runner 313548 Dec 31 23:25 qa_06_resize_80pct.png
+-rw-r--r-- 1 runner runner 251350 Dec 31 23:25 qa_08_after_unload.png
+-rw-r--r-- 1 runner runner 313548 Dec 31 23:25 qa_09_after_reload.png
+-rw-r--r-- 1 runner runner   3002 Dec 31 23:25 qa_gui_report.json
+CAPTURE qa-out/res_1024x768/qa_01_after_initGui.png: 157954 octets
+CAPTURE qa-out/res_1024x768/qa_02_dock_open.png: 216533 octets
+CAPTURE qa-out/res_1024x768/qa_03_dock_hidden.png: 157954 octets
+CAPTURE qa-out/res_1024x768/qa_04_dock_reopened.png: 216533 octets
+CAPTURE qa-out/res_1024x768/qa_05_about_dialog.png: 217280 octets
+CAPTURE qa-out/res_1024x768/qa_06_resize_80pct.png: 201249 octets
+CAPTURE qa-out/res_1024x768/qa_08_after_unload.png: 194219 octets
+CAPTURE qa-out/res_1024x768/qa_09_after_reload.png: 201249 octets
+CAPTURE qa-out/res_1440x1000/qa_01_after_initGui.png: 235311 octets
+CAPTURE qa-out/res_1440x1000/qa_02_dock_open.png: 298622 octets
+CAPTURE qa-out/res_1440x1000/qa_03_dock_hidden.png: 235311 octets
+CAPTURE qa-out/res_1440x1000/qa_04_dock_reopened.png: 298622 octets
+CAPTURE qa-out/res_1440x1000/qa_05_about_dialog.png: 271253 octets
+CAPTURE qa-out/res_1440x1000/qa_06_resize_80pct.png: 248548 octets
+CAPTURE qa-out/res_1440x1000/qa_08_after_unload.png: 231556 octets
+CAPTURE qa-out/res_1440x1000/qa_09_after_reload.png: 248548 octets
+CAPTURE qa-out/res_1920x1080/qa_01_after_initGui.png: 258554 octets
+CAPTURE qa-out/res_1920x1080/qa_02_dock_open.png: 322838 octets
+CAPTURE qa-out/res_1920x1080/qa_03_dock_hidden.png: 258554 octets
+CAPTURE qa-out/res_1920x1080/qa_04_dock_reopened.png: 322838 octets
+CAPTURE qa-out/res_1920x1080/qa_05_about_dialog.png: 293815 octets
+CAPTURE qa-out/res_1920x1080/qa_06_resize_80pct.png: 313548 octets
+CAPTURE qa-out/res_1920x1080/qa_08_after_unload.png: 251350 octets
+CAPTURE qa-out/res_1920x1080/qa_09_after_reload.png: 313548 octets
+== qa-out/res_1024x768/qa_gui_report.json ==
+{
+  "steps": [
+    {
+      "name": "01_chargement_plugin",
+      "ok": true,
+      "info": {
+        "version_lue": "n/a",
+        "action_text": "DrillMaster",
+        "action_icon_ok": true,
+        "about_action": true,
+        "dock_avant_clic": false
+      },
+      "duration_s": 0.07
+    },
+    {
+      "name": "02_capture_apres_initGui",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.04
+    },
+    {
+      "name": "03_ouverture_dock",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true,
+        "dock_geometry": [
+          962,
+          98,
+          478,
+          873
+        ],
+        "visual_dock_cree": true,
+        "visual_dock_visible": false,
+        "fenetre": [
+          0,
+          0,
+          1440,
+          1000
+        ]
+      },
+      "duration_s": 3.11
+    },
+    {
+      "name": "04_capture_dock_ouvert",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.05
+    },
+    {
+      "name": "05_dock_masque",
+      "ok": true,
+      "info": {
+        "dock_visible": false
+      },
+      "duration_s": 0.0
+    },
+    {
+      "name": "06_capture_dock_masque",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.04
+    },
+    {
+      "name": "07_dock_rouvert",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true,
+        "dock_geometry": [
+          962,
+          98,
+          478,
+          873
+        ],
+        "visual_dock_cree": true,
+        "visual_dock_visible": false,
+        "fenetre": [
+          0,
+          0,
+          1440,
+          1000
+        ]
+      },
+      "duration_s": 0.02
+    },
+    {
+      "name": "08_capture_dock_rouvert",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.04
+    },
+    {
+      "name": "09_about",
+      "ok": true,
+      "info": {
+        "dialogue_ferme": true
+      },
+      "duration_s": 3.6
+    },
+    {
+      "name": "10_redimensionnement_80pct",
+      "ok": true,
+      "info": {
+        "fenetre": [
+          786,
+          589
+        ],
+        "dock_geometry": [
+          505,
+          98,
+          478,
+          640
+        ],
+        "dock_visible": true
+      },
+      "duration_s": 0.07
+    },
+    {
+      "name": "12_unload",
+      "ok": true,
+      "info": {
+        "dock_apres_unload": false
+      },
+      "duration_s": 0.0
+    },
+    {
+      "name": "13_capture_apres_unload",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.04
+    },
+    {
+      "name": "14_reload",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true
+      },
+      "duration_s": 3.04
+    },
+    {
+      "name": "15_capture_apres_reload",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.04
+    },
+    {
+      "name": "16_unload_final",
+      "ok": true,
+      "info": {
+        "dock_apres_unload": false
+      },
+      "duration_s": 0.0
+    }
+  ],
+  "started": "2026-12-31T23:23:05",
+  "finished": "2026-12-31T23:24:15",
+  "duration_s": 69.7,
+  "all_ok": true
+}== qa-out/res_1440x1000/qa_gui_report.json ==
 {
   "steps": [
     {
@@ -65,7 +281,7 @@ CAPTURE qa_09_after_reload.png: 219077 octets
           1000
         ]
       },
-      "duration_s": 3.06
+      "duration_s": 3.08
     },
     {
       "name": "04_capture_dock_ouvert",
@@ -108,7 +324,7 @@ CAPTURE qa_09_after_reload.png: 219077 octets
           1000
         ]
       },
-      "duration_s": 0.02
+      "duration_s": 0.03
     },
     {
       "name": "08_capture_dock_rouvert",
@@ -125,40 +341,22 @@ CAPTURE qa_09_after_reload.png: 219077 octets
       "duration_s": 3.59
     },
     {
-      "name": "10_res_1024x768",
+      "name": "10_redimensionnement_80pct",
       "ok": true,
       "info": {
         "fenetre": [
-          1024,
+          1106,
           768
         ],
         "dock_geometry": [
-          546,
+          628,
           98,
           478,
           641
         ],
         "dock_visible": true
       },
-      "duration_s": 0.09
-    },
-    {
-      "name": "11_res_1920x1080",
-      "ok": true,
-      "info": {
-        "fenetre": [
-          1920,
-          1080
-        ],
-        "dock_geometry": [
-          1442,
-          98,
-          478,
-          953
-        ],
-        "dock_visible": true
-      },
-      "duration_s": 0.11
+      "duration_s": 0.1
     },
     {
       "name": "12_unload",
@@ -172,7 +370,7 @@ CAPTURE qa_09_after_reload.png: 219077 octets
       "name": "13_capture_apres_unload",
       "ok": true,
       "info": {},
-      "duration_s": 0.06
+      "duration_s": 0.07
     },
     {
       "name": "14_reload",
@@ -181,13 +379,13 @@ CAPTURE qa_09_after_reload.png: 219077 octets
         "dock_cree": true,
         "dock_visible": true
       },
-      "duration_s": 3.06
+      "duration_s": 3.01
     },
     {
       "name": "15_capture_apres_reload",
       "ok": true,
       "info": {},
-      "duration_s": 0.06
+      "duration_s": 0.07
     },
     {
       "name": "16_unload_final",
@@ -198,8 +396,169 @@ CAPTURE qa_09_after_reload.png: 219077 octets
       "duration_s": 0.0
     }
   ],
-  "started": "2026-12-31T23:17:20",
-  "finished": "2026-12-31T23:18:33",
-  "duration_s": 73.0,
+  "started": "2026-12-31T23:21:52",
+  "finished": "2026-12-31T23:23:02",
+  "duration_s": 69.7,
+  "all_ok": true
+}== qa-out/res_1920x1080/qa_gui_report.json ==
+{
+  "steps": [
+    {
+      "name": "01_chargement_plugin",
+      "ok": true,
+      "info": {
+        "version_lue": "n/a",
+        "action_text": "DrillMaster",
+        "action_icon_ok": true,
+        "about_action": true,
+        "dock_avant_clic": false
+      },
+      "duration_s": 0.07
+    },
+    {
+      "name": "02_capture_apres_initGui",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.1
+    },
+    {
+      "name": "03_ouverture_dock",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true,
+        "dock_geometry": [
+          962,
+          98,
+          478,
+          873
+        ],
+        "visual_dock_cree": true,
+        "visual_dock_visible": false,
+        "fenetre": [
+          0,
+          0,
+          1440,
+          1000
+        ]
+      },
+      "duration_s": 3.05
+    },
+    {
+      "name": "04_capture_dock_ouvert",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.1
+    },
+    {
+      "name": "05_dock_masque",
+      "ok": true,
+      "info": {
+        "dock_visible": false
+      },
+      "duration_s": 0.0
+    },
+    {
+      "name": "06_capture_dock_masque",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "07_dock_rouvert",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true,
+        "dock_geometry": [
+          962,
+          98,
+          478,
+          873
+        ],
+        "visual_dock_cree": true,
+        "visual_dock_visible": false,
+        "fenetre": [
+          0,
+          0,
+          1440,
+          1000
+        ]
+      },
+      "duration_s": 0.02
+    },
+    {
+      "name": "08_capture_dock_rouvert",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "09_about",
+      "ok": true,
+      "info": {
+        "dialogue_ferme": true
+      },
+      "duration_s": 3.62
+    },
+    {
+      "name": "10_redimensionnement_80pct",
+      "ok": true,
+      "info": {
+        "fenetre": [
+          1475,
+          829
+        ],
+        "dock_geometry": [
+          997,
+          98,
+          478,
+          702
+        ],
+        "dock_visible": true
+      },
+      "duration_s": 0.12
+    },
+    {
+      "name": "12_unload",
+      "ok": true,
+      "info": {
+        "dock_apres_unload": false
+      },
+      "duration_s": 0.0
+    },
+    {
+      "name": "13_capture_apres_unload",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "14_reload",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true
+      },
+      "duration_s": 3.0
+    },
+    {
+      "name": "15_capture_apres_reload",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "16_unload_final",
+      "ok": true,
+      "info": {
+        "dock_apres_unload": false
+      },
+      "duration_s": 0.0
+    }
+  ],
+  "started": "2026-12-31T23:24:18",
+  "finished": "2026-12-31T23:25:28",
+  "duration_s": 69.8,
   "all_ok": true
 }

@@ -1,0 +1,28 @@
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+QA-GUI: driver demarre
+QA-GUI: STEP 01_chargement_plugin: OK {'version_lue': 'n/a', 'action_text': 'DrillMaster', 'action_icon_ok': True, 'about_action': True, 'dock_avant_clic': False}
+QA-GUI: CAPTURE qa_01_after_initGui.png OK 1024x768
+QA-GUI: STEP 02_capture_apres_initGui: OK 
+QA-GUI: STEP 03_ouverture_dock: OK {'dock_cree': True, 'dock_visible': True, 'dock_geometry': [962, 98, 478, 873], 'visual_dock_cree': True, 'visual_dock_visible': False, 'fenetre': [0, 0, 1440, 1000]}
+QA-GUI: CAPTURE qa_02_dock_open.png OK 1024x768
+QA-GUI: STEP 04_capture_dock_ouvert: OK 
+QA-GUI: STEP 05_dock_masque: OK {'dock_visible': False}
+QA-GUI: CAPTURE qa_03_dock_hidden.png OK 1024x768
+QA-GUI: STEP 06_capture_dock_masque: OK 
+QA-GUI: STEP 07_dock_rouvert: OK {'dock_cree': True, 'dock_visible': True, 'dock_geometry': [962, 98, 478, 873], 'visual_dock_cree': True, 'visual_dock_visible': False, 'fenetre': [0, 0, 1440, 1000]}
+QA-GUI: CAPTURE qa_04_dock_reopened.png OK 1024x768
+QA-GUI: STEP 08_capture_dock_rouvert: OK 
+QA-GUI: CAPTURE qa_05_about_dialog.png OK 1024x768
+QA-GUI: ABOUT: dialogue fermé
+QA-GUI: STEP 09_about: OK {'dialogue_ferme': True}
+QA-GUI: CAPTURE qa_06_resize_80pct.png OK 1024x768
+QA-GUI: STEP 10_redimensionnement_80pct: OK {'fenetre': [786, 589], 'dock_geometry': [505, 98, 478, 640], 'dock_visible': True}
+QA-GUI: STEP 12_unload: OK {'dock_apres_unload': False}
+QA-GUI: CAPTURE qa_08_after_unload.png OK 1024x768
+QA-GUI: STEP 13_capture_apres_unload: OK 
+QA-GUI: STEP 14_reload: OK {'dock_cree': True, 'dock_visible': True}
+QA-GUI: CAPTURE qa_09_after_reload.png OK 1024x768
+QA-GUI: STEP 15_capture_apres_reload: OK 
+QA-GUI: STEP 16_unload_final: OK {'dock_apres_unload': False}
+QA-GUI: RAPPORT écrit. all_ok=True (15/15 étapes OK)

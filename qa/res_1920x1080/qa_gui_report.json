@@ -1,0 +1,161 @@
+{
+  "steps": [
+    {
+      "name": "01_chargement_plugin",
+      "ok": true,
+      "info": {
+        "version_lue": "n/a",
+        "action_text": "DrillMaster",
+        "action_icon_ok": true,
+        "about_action": true,
+        "dock_avant_clic": false
+      },
+      "duration_s": 0.07
+    },
+    {
+      "name": "02_capture_apres_initGui",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.1
+    },
+    {
+      "name": "03_ouverture_dock",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true,
+        "dock_geometry": [
+          962,
+          98,
+          478,
+          873
+        ],
+        "visual_dock_cree": true,
+        "visual_dock_visible": false,
+        "fenetre": [
+          0,
+          0,
+          1440,
+          1000
+        ]
+      },
+      "duration_s": 3.05
+    },
+    {
+      "name": "04_capture_dock_ouvert",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.1
+    },
+    {
+      "name": "05_dock_masque",
+      "ok": true,
+      "info": {
+        "dock_visible": false
+      },
+      "duration_s": 0.0
+    },
+    {
+      "name": "06_capture_dock_masque",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "07_dock_rouvert",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true,
+        "dock_geometry": [
+          962,
+          98,
+          478,
+          873
+        ],
+        "visual_dock_cree": true,
+        "visual_dock_visible": false,
+        "fenetre": [
+          0,
+          0,
+          1440,
+          1000
+        ]
+      },
+      "duration_s": 0.02
+    },
+    {
+      "name": "08_capture_dock_rouvert",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "09_about",
+      "ok": true,
+      "info": {
+        "dialogue_ferme": true
+      },
+      "duration_s": 3.62
+    },
+    {
+      "name": "10_redimensionnement_80pct",
+      "ok": true,
+      "info": {
+        "fenetre": [
+          1475,
+          829
+        ],
+        "dock_geometry": [
+          997,
+          98,
+          478,
+          702
+        ],
+        "dock_visible": true
+      },
+      "duration_s": 0.12
+    },
+    {
+      "name": "12_unload",
+      "ok": true,
+      "info": {
+        "dock_apres_unload": false
+      },
+      "duration_s": 0.0
+    },
+    {
+      "name": "13_capture_apres_unload",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "14_reload",
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true
+      },
+      "duration_s": 3.0
+    },
+    {
+      "name": "15_capture_apres_reload",
+      "ok": true,
+      "info": {},
+      "duration_s": 0.09
+    },
+    {
+      "name": "16_unload_final",
+      "ok": true,
+      "info": {
+        "dock_apres_unload": false
+      },
+      "duration_s": 0.0
+    }
+  ],
+  "started": "2026-12-31T23:24:18",
+  "finished": "2026-12-31T23:25:28",
+  "duration_s": 69.8,
+  "all_ok": true
+}
