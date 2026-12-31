@@ -1,0 +1,8 @@
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+POC-GUI: script demarre
+Traceback (most recent call last):
+  File "<string>", line 27, in <module>
+NameError: name 'iface' is not defined
+POC-GUI: ECHEC script
+GUI_EXIT=1

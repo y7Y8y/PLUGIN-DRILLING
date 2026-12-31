@@ -1,0 +1,2 @@
+QGIS  | préfixe: /usr
+Rendu QGIS OK : poc-out/poc_render.png (900x700)

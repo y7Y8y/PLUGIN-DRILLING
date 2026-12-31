@@ -23,6 +23,7 @@ try:
         QgsRectangle,
         QgsVectorLayer,
     )
+    from qgis.utils import iface
 
     win = iface.mainWindow()
     win.setWindowTitle("QGIS PoC — Arena QA")
