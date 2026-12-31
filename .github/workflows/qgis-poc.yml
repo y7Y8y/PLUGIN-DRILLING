@@ -77,12 +77,12 @@ jobs:
             MODE=$(cut -d= -f2 poc-out/mode.txt)
             if [ "$MODE" = "apt" ]; then
               qgis --version
-              python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.applicationVersion())"
+              python3 -c "from qgis.core import QgsApplication, Qgis; print('PyQGIS import OK:', Qgis.QGIS_VERSION)"
             else
               source poc-out/docker.env
               docker run --rm "qgis/qgis:$DOCKER_TAG" qgis --version
               docker run --rm "qgis/qgis:$DOCKER_TAG" \
-                python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.applicationVersion())"
+                python3 -c "from qgis.core import QgsApplication, Qgis; print('PyQGIS import OK:', Qgis.QGIS_VERSION)"
             fi
           } 2>&1 | tee poc-out/qgis-version.txt
 
@@ -91,10 +91,10 @@ jobs:
           set -o pipefail
           MODE=$(cut -d= -f2 poc-out/mode.txt)
           if [ "$MODE" = "apt" ]; then
-            python3 scripts/poc_render.py poc-out/poc_render.png 2>&1 | tee poc-out/log-render.txt
+            QT_QPA_PLATFORM=offscreen python3 scripts/poc_render.py poc-out/poc_render.png 2>&1 | tee poc-out/log-render.txt
           else
             source poc-out/docker.env
-            docker run --rm -v "$PWD":/io -w /io "qgis/qgis:$DOCKER_TAG" \
+            docker run --rm -e QT_QPA_PLATFORM=offscreen -v "$PWD":/io -w /io "qgis/qgis:$DOCKER_TAG" \
               python3 scripts/poc_render.py poc-out/poc_render.png 2>&1 | tee poc-out/log-render.txt
           fi
 
