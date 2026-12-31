@@ -77,12 +77,12 @@ jobs:
             MODE=$(cut -d= -f2 poc-out/mode.txt)
             if [ "$MODE" = "apt" ]; then
               qgis --version
-              python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.version())"
+              python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.applicationVersion())"
             else
               source poc-out/docker.env
               docker run --rm "qgis/qgis:$DOCKER_TAG" qgis --version
               docker run --rm "qgis/qgis:$DOCKER_TAG" \
-                python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.version())"
+                python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.applicationVersion())"
             fi
           } 2>&1 | tee poc-out/qgis-version.txt
 

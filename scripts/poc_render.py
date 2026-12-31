@@ -24,7 +24,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else "poc_render.png"
 
 qgs = QgsApplication([], False)
 qgs.initQgis()
-print("QGIS", QgsApplication.version(), "| préfixe:", QgsApplication.prefixPath())
+print("QGIS", QgsApplication.applicationVersion(), "| préfixe:", QgsApplication.prefixPath())
 
 layer = QgsVectorLayer("Polygon?crs=EPSG:4326&field=nom:string(20)", "poc", "memory")
 feat = QgsFeature()
