@@ -1,0 +1,97 @@
+# QA du plugin DrillMaster dans un QGIS RÉEL (Ubuntu 24.04 + dépôt qgis.org).
+# 1) install du plugin dans le profil QGIS (comme un utilisateur),
+# 2) QA headless : import PyQGIS de tous les modules + tests outils,
+# 3) QA GUI : parcours utilisateur sous Xvfb (dock, toggle, À propos,
+#    redimensionnements, unload/reload) + captures d'écran réelles,
+# 4) construction du ZIP livrable + remontée des preuves (branche qa-artifacts).
+name: qa-plugin
+
+on:
+  push:
+    paths:
+      - "DrillMaster/**"
+      - "scripts/qa_*.py"
+      - ".github/workflows/qa-plugin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installation de QGIS + Xvfb + D-Bus
+        run: |
+          set -o pipefail
+          {
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends gnupg wget zip
+            sudo mkdir -p /etc/apt/keyrings
+            sudo wget -qO /etc/apt/keyrings/qgis-archive-keyring.gpg \
+              https://download.qgis.org/downloads/qgis-archive-keyring.gpg
+            printf 'Types: deb deb-src\nURIs: https://qgis.org/debian\nSuites: noble\nArchitectures: amd64\nComponents: main\nSigned-By: /etc/apt/keyrings/qgis-archive-keyring.gpg\n' \
+              | sudo tee /etc/apt/sources.list.d/qgis.sources
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb dbus
+            qgis --version
+          } 2>&1 | tee install.log
+
+      - name: Installation du plugin dans le profil QGIS
+        run: |
+          PROF="$HOME/.local/share/QGIS/QGIS3/profiles/default/python/plugins"
+          mkdir -p "$PROF"
+          cp -r DrillMaster "$PROF/"
+          find "$PROF/DrillMaster" -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
+          ls "$PROF/DrillMaster" | head
+          echo "PROFIL=$PROF"
+
+      - name: QA headless — compatibilité PyQGIS de tous les modules
+        run: |
+          mkdir -p qa-out
+          set +e
+          QT_QPA_PLATFORM=offscreen python3 scripts/qa_headless.py 2>&1 | tee qa-out/qa_headless.log
+          echo "HEADLESS_EXIT=${PIPESTATUS[0]}" | tee -a qa-out/qa_headless.log
+          set -e
+
+      - name: QA GUI — parcours utilisateur réel sous Xvfb
+        run: |
+          set +e
+          timeout 300 xvfb-run -a -s "-screen 0 1440x1000x24" \
+            dbus-run-session -- qgis --code scripts/qa_gui_driver.py --noversioncheck \
+            2>&1 | tee qa-out/qa_gui.log
+          echo "GUI_EXIT=${PIPESTATUS[0]}" | tee -a qa-out/qa_gui.log
+          set -e
+
+      - name: Construction du ZIP livrable
+        run: |
+          find DrillMaster -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
+          (cd . && zip -qr qa-out/DrillMaster-2.9.409.zip DrillMaster)
+          ls -la qa-out/*.zip
+
+      - name: Validation des preuves
+        if: always()
+        run: |
+          ls -la qa-out/ | tee qa-out/ls-qa-out.txt
+          for f in qa-out/qa_0*.png; do
+            [ -f "$f" ] && echo "CAPTURE $(basename $f): $(stat -c%s $f) octets" | tee -a qa-out/ls-qa-out.txt
+          done
+          [ -f qa-out/qa_gui_report.json ] && cat qa-out/qa_gui_report.json | tee -a qa-out/ls-qa-out.txt
+
+      - name: Remontée des preuves (branche qa-artifacts, dossier qa/)
+        if: always()
+        run: |
+          git config user.name "arena-ci"
+          git config user.email "arena-ci@users.noreply.github.com"
+          git fetch origin qa-artifacts --depth=1 || true
+          git checkout -B qa-artifacts
+          mkdir -p qa
+          cp -r qa-out/* qa/ 2>/dev/null || true
+          cp install.log qa/ 2>/dev/null || true
+          git add -A qa
+          git commit -m "QA DrillMaster — run $GITHUB_RUN_ID" || echo "rien à committer"
+          git push -f origin qa-artifacts 2>&1 | tee qa/push-log.txt
+          git ls-remote origin qa-artifacts

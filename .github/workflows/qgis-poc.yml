@@ -8,8 +8,7 @@
 name: qgis-poc
 
 on:
-  push:
-  workflow_dispatch:
+  workflow_dispatch:  # PoC figé : ne plus le lancer à chaque push (qa-plugin.yml prend le relais)
 
 permissions:
   contents: write
