@@ -1,7 +1,10 @@
 # PREUVE DE CONCEPT — audit d'environnement QGIS (pas lié au plugin)
-# Objectif : démontrer qu'un QGIS RÉEL peut être installé, exécuté, et
-# capturé (rendu + GUI) sur un runner GitHub Actions, et que les preuves
-# remontent dans le dépôt pour inspection depuis le bac à sable.
+# 1) tente l'install APT officielle QGIS et JOURNALISE le résultat (diagnostic),
+# 2) bascule sur l'image Docker officielle qgis/qgis si l'APT échoue,
+# 3) prouve : version réelle, import PyQGIS, rendu moteur QGIS, capture GUI Xvfb,
+# 4) remonte toutes les preuves (logs + PNG) dans la branche qa-artifacts,
+#    car les logs/artefacts Actions standards ne sont pas téléchargeables
+#    depuis le bac à sable (CDN bloqués).
 name: qgis-poc
 
 on:
@@ -18,40 +21,97 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ajout du dépôt APT officiel QGIS
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gnupg wget
-          sudo wget -qO /usr/lib/keyrings/qgis-archive-keyring.gpg \
-            https://download.qgis.org/downloads/qgis-archive-keyring.gpg
-          printf 'Types: deb deb-src\nURIs: https://qgis.org/debian\nSuites: noble\nArchitectures: amd64\nComponents: main\nSigned-By: /usr/lib/keyrings/qgis-archive-keyring.gpg\n' \
-            | sudo tee /etc/apt/sources.list.d/qgis.sources
-          sudo apt-get update
+      - name: Initialisation du dossier preuves
+        run: mkdir -p poc-out
 
-      - name: Installation de QGIS + Xvfb
-        run: sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb
-
-      - name: Preuve 1 — version réelle de QGIS / PyQGIS
+      - name: Diagnostic — tentative APT officielle QGIS (journalisée)
+        continue-on-error: true
         run: |
-          mkdir -p poc-out
-          qgis --version | tee poc-out/qgis-version.txt
-          python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.version())" | tee -a poc-out/qgis-version.txt
+          set -o pipefail
+          {
+            echo "== apt-get update (base) =="
+            sudo apt-get update
+            echo "== install gnupg wget =="
+            sudo apt-get install -y --no-install-recommends gnupg wget
+            echo "== téléchargement keyring =="
+            sudo wget -O /usr/lib/keyrings/qgis-archive-keyring.gpg \
+              https://download.qgis.org/downloads/qgis-archive-keyring.gpg
+            ls -la /usr/lib/keyrings/qgis-archive-keyring.gpg
+            file /usr/lib/keyrings/qgis-archive-keyring.gpg
+            echo "== fichier sources =="
+            printf 'Types: deb deb-src\nURIs: https://qgis.org/debian\nSuites: noble\nArchitectures: amd64\nComponents: main\nSigned-By: /usr/lib/keyrings/qgis-archive-keyring.gpg\n' \
+              | sudo tee /etc/apt/sources.list.d/qgis.sources
+            echo "== apt-get update (dépôt QGIS) =="
+            sudo apt-get update
+            echo "== installation qgis =="
+            sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb
+          } 2>&1 | tee poc-out/log-apt.txt
+          echo "APT_EXIT=$?" >> poc-out/log-apt.txt
+
+      - name: Environnement effectif — APT si dispo, sinon image Docker officielle
+        run: |
+          set -o pipefail
+          {
+            if command -v qgis >/dev/null 2>&1; then
+              echo "MODE=apt"
+              qgis --version
+              echo "MODE=apt" > poc-out/mode.txt
+            else
+              echo "APT indisponible -> bascule Docker officiel qgis/qgis:release"
+              echo "MODE=docker" > poc-out/mode.txt
+              docker pull qgis/qgis:release
+              docker run --rm qgis/qgis:release qgis --version
+            fi
+          } 2>&1 | tee poc-out/log-env.txt
+
+      - name: Preuve 1 — version réelle QGIS / PyQGIS
+        run: |
+          set -o pipefail
+          {
+            MODE=$(cut -d= -f2 poc-out/mode.txt)
+            if [ "$MODE" = "apt" ]; then
+              qgis --version
+              python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.version())"
+            else
+              docker run --rm qgis/qgis:release qgis --version
+              docker run --rm qgis/qgis:release \
+                python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.version())"
+            fi
+          } 2>&1 | tee poc-out/qgis-version.txt
 
       - name: Preuve 2 — rendu carte par le moteur QGIS (offscreen)
-        run: python3 scripts/poc_render.py poc-out/poc_render.png
+        run: |
+          set -o pipefail
+          MODE=$(cut -d= -f2 poc-out/mode.txt)
+          if [ "$MODE" = "apt" ]; then
+            python3 scripts/poc_render.py poc-out/poc_render.png 2>&1 | tee poc-out/log-render.txt
+          else
+            docker run --rm -v "$PWD":/io -w /io qgis/qgis:release \
+              python3 scripts/poc_render.py poc-out/poc_render.png 2>&1 | tee poc-out/log-render.txt
+          fi
 
       - name: Preuve 3 — capture de la vraie fenêtre GUI QGIS sous Xvfb
         run: |
-          timeout 150 xvfb-run -a -s "-screen 0 1440x1000x24" \
-            qgis --code scripts/poc_gui.py --noversioncheck 2>&1 | tee poc-out/qgis-gui-log.txt
-          ls -la poc-out/
+          set -o pipefail
+          MODE=$(cut -d= -f2 poc-out/mode.txt)
+          if [ "$MODE" = "apt" ]; then
+            timeout 150 xvfb-run -a -s "-screen 0 1440x1000x24" \
+              qgis --code scripts/poc_gui.py --noversioncheck 2>&1 | tee poc-out/log-gui.txt
+          else
+            timeout 200 docker run --rm -v "$PWD":/io -w /io qgis/qgis:release \
+              bash -c "which xvfb-run || { apt-get update && apt-get install -y xvfb; }; \
+                       xvfb-run -a -s '-screen 0 1440x1000x24' \
+                       qgis --code scripts/poc_gui.py --noversioncheck" 2>&1 | tee poc-out/log-gui.txt
+          fi
+          ls -la poc-out/ | tee poc-out/ls-poc-out.txt
 
-      - name: Upload des preuves (artefacts Actions)
+      - name: Upload des preuves (artefacts Actions, canal secondaire)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: qgis-poc
           path: poc-out/
+          if-no-files-found: warn
 
       - name: Remontée des preuves dans le dépôt (branche qa-artifacts)
         if: always()
@@ -64,4 +124,5 @@ jobs:
           cp -r poc-out/* poc/ 2>/dev/null || true
           git add -A poc
           git commit -m "Preuves PoC QGIS — run $GITHUB_RUN_ID" || echo "rien à committer"
-          git push -f origin qa-artifacts
+          git push -f origin qa-artifacts 2>&1 | tee poc-out/push-log.txt
+          git ls-remote origin qa-artifacts
