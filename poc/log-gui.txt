@@ -1,7 +1,0 @@
-D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
-D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
-POC-GUI: script demarre
-POC-GUI: fenetre principale obtenue
-POC-GUI: couche chargee, canvas pret
-POC-GUI: CAPTURE OK 1440x1000
-GUI_EXIT=0

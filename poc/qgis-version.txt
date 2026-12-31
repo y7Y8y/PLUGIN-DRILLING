@@ -1,2 +1,0 @@
-QGIS 3.44.7-Solothurn 'Solothurn' (ea262bc5ed8)
-PyQGIS import OK: 3.44.7-Solothurn
