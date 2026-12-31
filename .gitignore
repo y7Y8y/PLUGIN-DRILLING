@@ -1,0 +1,10 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Données volumineuses (Natural Earth, etc.) — reproductibles via scripts/setup_env.sh
+data/
+
+# Sorties de rendu (PNG, PDF, GPKG intermédiaires)
+outputs/

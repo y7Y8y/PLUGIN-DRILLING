@@ -1,0 +1,67 @@
+# PREUVE DE CONCEPT — audit d'environnement QGIS (pas lié au plugin)
+# Objectif : démontrer qu'un QGIS RÉEL peut être installé, exécuté, et
+# capturé (rendu + GUI) sur un runner GitHub Actions, et que les preuves
+# remontent dans le dépôt pour inspection depuis le bac à sable.
+name: qgis-poc
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qgis-poc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ajout du dépôt APT officiel QGIS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gnupg wget
+          sudo wget -qO /usr/lib/keyrings/qgis-archive-keyring.gpg \
+            https://download.qgis.org/downloads/qgis-archive-keyring.gpg
+          printf 'Types: deb deb-src\nURIs: https://qgis.org/debian\nSuites: noble\nArchitectures: amd64\nComponents: main\nSigned-By: /usr/lib/keyrings/qgis-archive-keyring.gpg\n' \
+            | sudo tee /etc/apt/sources.list.d/qgis.sources
+          sudo apt-get update
+
+      - name: Installation de QGIS + Xvfb
+        run: sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb
+
+      - name: Preuve 1 — version réelle de QGIS / PyQGIS
+        run: |
+          mkdir -p poc-out
+          qgis --version | tee poc-out/qgis-version.txt
+          python3 -c "from qgis.core import QgsApplication; print('PyQGIS import OK:', QgsApplication.version())" | tee -a poc-out/qgis-version.txt
+
+      - name: Preuve 2 — rendu carte par le moteur QGIS (offscreen)
+        run: python3 scripts/poc_render.py poc-out/poc_render.png
+
+      - name: Preuve 3 — capture de la vraie fenêtre GUI QGIS sous Xvfb
+        run: |
+          timeout 150 xvfb-run -a -s "-screen 0 1440x1000x24" \
+            qgis --code scripts/poc_gui.py --noversioncheck 2>&1 | tee poc-out/qgis-gui-log.txt
+          ls -la poc-out/
+
+      - name: Upload des preuves (artefacts Actions)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qgis-poc
+          path: poc-out/
+
+      - name: Remontée des preuves dans le dépôt (branche qa-artifacts)
+        if: always()
+        run: |
+          git config user.name "arena-ci"
+          git config user.email "arena-ci@users.noreply.github.com"
+          git fetch origin qa-artifacts --depth=1 || true
+          git checkout -B qa-artifacts
+          mkdir -p poc
+          cp -r poc-out/* poc/ 2>/dev/null || true
+          git add -A poc
+          git commit -m "Preuves PoC QGIS — run $GITHUB_RUN_ID" || echo "rien à committer"
+          git push -f origin qa-artifacts
