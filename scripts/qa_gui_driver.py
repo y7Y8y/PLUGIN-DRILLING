@@ -17,6 +17,12 @@ from qgis.PyQt.QtCore import QTimer
 from qgis.PyQt.QtWidgets import QApplication, QDialog
 from qgis.utils import iface
 
+PROFILE = os.path.expanduser(
+    "~/.local/share/QGIS/QGIS3/profiles/default/python/plugins"
+)
+sys.path.insert(0, PROFILE)
+import DrillMaster  # paquet installé dans le profil, comme un utilisateur
+
 OUT = "qa-out"
 os.makedirs(OUT, exist_ok=True)
 REPORT = {"steps": [], "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
@@ -64,11 +70,6 @@ steps = []
 
 
 def load_plugin():
-    prof = os.path.expanduser(
-        "~/.local/share/QGIS/QGIS3/profiles/default/python/plugins"
-    )
-    sys.path.insert(0, prof)
-    import DrillMaster
     global plugin
     plugin = DrillMaster.classFactory(iface)
     plugin.initGui()
@@ -135,6 +136,12 @@ def resize(w_, h_):
     }
 
 
+def resize_shot(w_, h_, name):
+    info = resize(w_, h_)
+    shot(name)
+    return info
+
+
 def unload():
     plugin.unload()
     return {"dock_apres_unload": plugin.dock is not None}
@@ -164,10 +171,8 @@ steps = [
     step("07_dock_rouvert", open_dock, 6000),
     step("08_capture_dock_rouvert", lambda: (shot("qa_04_dock_reopened.png"), {})[1], 2000),
     step("09_about", show_about, 3000),
-    step("10_res_1024x768", lambda: (resize(1024, 768),
-                                     shot("qa_06_res_1024x768.png"))[1], 2500),
-    step("11_res_1920x1080", lambda: (resize(1920, 1080),
-                                      shot("qa_07_res_1920x1080.png"))[1], 2500),
+    step("10_res_1024x768", lambda: resize_shot(1024, 768, "qa_06_res_1024x768.png"), 2500),
+    step("11_res_1920x1080", lambda: resize_shot(1920, 1080, "qa_07_res_1920x1080.png"), 2500),
     step("12_unload", unload, 3000),
     step("13_capture_apres_unload", lambda: (shot("qa_08_after_unload.png"), {})[1], 2000),
     step("14_reload", reload_plugin, 6000),

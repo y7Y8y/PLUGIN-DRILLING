@@ -1,0 +1,104 @@
+IMPORT OK   DrillMaster.core.about
+IMPORT OK   DrillMaster.core.alteration_taxonomy
+IMPORT OK   DrillMaster.core.assay_label_layout
+IMPORT OK   DrillMaster.core.benchmark
+IMPORT OK   DrillMaster.core.camera3d
+IMPORT OK   DrillMaster.core.component_caps
+IMPORT OK   DrillMaster.core.crs_math
+IMPORT OK   DrillMaster.core.csv_parser
+IMPORT OK   DrillMaster.core.data_model
+IMPORT OK   DrillMaster.core.data_registry
+IMPORT OK   DrillMaster.core.diagnostics
+IMPORT OK   DrillMaster.core.display_profiles
+IMPORT OK   DrillMaster.core.family_status
+IMPORT OK   DrillMaster.core.genesis_palettes
+IMPORT OK   DrillMaster.core.geo_style
+IMPORT OK   DrillMaster.core.geometry
+IMPORT OK   DrillMaster.core.geometry_cache
+IMPORT OK   DrillMaster.core.geotech
+IMPORT OK   DrillMaster.core.i18n
+IMPORT OK   DrillMaster.core.image_paths
+IMPORT OK   DrillMaster.core.import_detect
+IMPORT OK   DrillMaster.core.layers
+IMPORT OK   DrillMaster.core.lithology_taxonomy
+IMPORT OK   DrillMaster.core.mesh_builder
+IMPORT OK   DrillMaster.core.mineral_symbols
+IMPORT OK   DrillMaster.core.multi_assay
+IMPORT OK   DrillMaster.core.organisation
+IMPORT OK   DrillMaster.core.pattern_paint
+IMPORT OK   DrillMaster.core.project
+IMPORT OK   DrillMaster.core.reference
+IMPORT OK   DrillMaster.core.regolith
+IMPORT OK   DrillMaster.core.section
+IMPORT OK   DrillMaster.core.section_scale
+IMPORT OK   DrillMaster.core.selection_model
+IMPORT OK   DrillMaster.core.short_ids
+IMPORT OK   DrillMaster.core.spatial_model
+IMPORT OK   DrillMaster.core.step3_summary
+IMPORT OK   DrillMaster.core.structure_analysis
+IMPORT OK   DrillMaster.core.structure_classify
+IMPORT OK   DrillMaster.core.style_resolver
+IMPORT OK   DrillMaster.core.styles
+IMPORT OK   DrillMaster.core.threshold_rule
+IMPORT OK   DrillMaster.core.topography
+IMPORT OK   DrillMaster.core.track_bands
+IMPORT OK   DrillMaster.core.track_layout
+IMPORT OK   DrillMaster.core.ui_audit
+IMPORT OK   DrillMaster.core.validation
+IMPORT OK   DrillMaster.core.validation_groups
+IMPORT OK   DrillMaster.core.workspace
+IMPORT OK   DrillMaster.ui.about_dialog
+IMPORT OK   DrillMaster.ui.csv_editor
+IMPORT OK   DrillMaster.ui.display_profiles_dialog
+IMPORT OK   DrillMaster.ui.domain_structure_dialog
+IMPORT OK   DrillMaster.ui.fit
+IMPORT OK   DrillMaster.ui.glyphs
+IMPORT OK   DrillMaster.ui.lithology_structure_dialog
+IMPORT OK   DrillMaster.ui.main_dock
+IMPORT OK   DrillMaster.ui.overlay_layout
+IMPORT OK   DrillMaster.ui.rail
+IMPORT OK   DrillMaster.ui.ramp_editor
+IMPORT OK   DrillMaster.ui.raster_surface
+IMPORT OK   DrillMaster.ui.reference_dialog
+IMPORT OK   DrillMaster.ui.section_dock
+IMPORT OK   DrillMaster.ui.section_export
+IMPORT OK   DrillMaster.ui.section_export_scaled
+IMPORT OK   DrillMaster.ui.section_geology
+IMPORT OK   DrillMaster.ui.section_geotech
+IMPORT OK   DrillMaster.ui.section_holes
+IMPORT OK   DrillMaster.ui.section_imagery
+IMPORT OK   DrillMaster.ui.section_structure
+IMPORT OK   DrillMaster.ui.section_surface
+IMPORT OK   DrillMaster.ui.splash
+IMPORT OK   DrillMaster.ui.step1_config
+IMPORT OK   DrillMaster.ui.step2_import
+IMPORT OK   DrillMaster.ui.step3_geometry
+IMPORT OK   DrillMaster.ui.step4_section
+IMPORT OK   DrillMaster.ui.stepper
+IMPORT OK   DrillMaster.ui.structure_analysis_dialog
+IMPORT OK   DrillMaster.ui.styles_qt
+IMPORT OK   DrillMaster.ui.validation_i18n
+IMPORT OK   DrillMaster.ui.view_3d
+IMPORT OK   DrillMaster.ui.view_3d_async
+IMPORT OK   DrillMaster.ui.view_3d_canvas
+IMPORT OK   DrillMaster.ui.view_3d_dialogs
+IMPORT OK   DrillMaster.ui.view_3d_imagery_viewer
+IMPORT OK   DrillMaster.ui.view_3d_interaction
+IMPORT OK   DrillMaster.ui.view_3d_overlays
+IMPORT OK   DrillMaster.ui.view_3d_panel
+IMPORT OK   DrillMaster.ui.view_3d_renderer
+IMPORT OK   DrillMaster.ui.view_3d_surface
+IMPORT OK   DrillMaster.ui.view_3d_v2
+IMPORT OK   DrillMaster.ui.visualization_dock
+IMPORT OK   DrillMaster
+TOOL TEST OK test_assay_label_layout.py
+TOOL TEST OK test_common_scale.py
+TOOL TEST OK test_default_scale.py
+TOOL TEST OK test_elev_window.py
+TOOL TEST OK test_regolith.py
+TOOL TEST OK test_window_room.py
+UI AUDIT : 112 fichiers, 1 alerte(s)
+  [QT_BOOL_CAPTURE] /home/runner/.local/share/QGIS/QGIS3/profiles/default/python/plugins/DrillMaster/ui/section_dock.py:6540 — SectionWidget._show_panel_page peut recevoir le booléen émis par clicked; utilisez une lambda ou *args.
+
+BILAN : 93 modules importés, 0 échec(s)
+HEADLESS_EXIT=0
