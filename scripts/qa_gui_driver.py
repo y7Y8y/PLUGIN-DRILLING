@@ -23,7 +23,7 @@ PROFILE = os.path.expanduser(
 sys.path.insert(0, PROFILE)
 import DrillMaster  # paquet installé dans le profil, comme un utilisateur
 
-OUT = "qa-out"
+OUT = os.environ.get("QA_OUT", "qa-out")
 os.makedirs(OUT, exist_ok=True)
 REPORT = {"steps": [], "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
 T0 = time.time()
@@ -142,6 +142,13 @@ def resize_shot(w_, h_, name):
     return info
 
 
+def resize_shot_80():
+    """Redimensionne la fenêtre à 80 % de l'écran virtuel courant."""
+    geo = QApplication.primaryScreen().geometry()
+    return resize_shot(int(geo.width() * 0.8), int(geo.height() * 0.8),
+                       "qa_06_resize_80pct.png")
+
+
 def unload():
     plugin.unload()
     return {"dock_apres_unload": plugin.dock is not None}
@@ -171,8 +178,7 @@ steps = [
     step("07_dock_rouvert", open_dock, 6000),
     step("08_capture_dock_rouvert", lambda: (shot("qa_04_dock_reopened.png"), {})[1], 2000),
     step("09_about", show_about, 3000),
-    step("10_res_1024x768", lambda: resize_shot(1024, 768, "qa_06_res_1024x768.png"), 2500),
-    step("11_res_1920x1080", lambda: resize_shot(1920, 1080, "qa_07_res_1920x1080.png"), 2500),
+    step("10_redimensionnement_80pct", resize_shot_80, 2500),
     step("12_unload", unload, 3000),
     step("13_capture_apres_unload", lambda: (shot("qa_08_after_unload.png"), {})[1], 2000),
     step("14_reload", reload_plugin, 6000),

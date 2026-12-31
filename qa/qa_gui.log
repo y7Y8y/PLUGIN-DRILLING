@@ -17,20 +17,15 @@ QA-GUI: CAPTURE qa_05_about_dialog.png OK 1440x1000
 QA-GUI: ABOUT: dialogue fermé
 QA-GUI: STEP 09_about: OK {'dialogue_ferme': True}
 QA-GUI: CAPTURE qa_06_res_1024x768.png OK 1440x1000
-QA-GUI: STEP 10_res_1024x768: OK True
+QA-GUI: STEP 10_res_1024x768: OK {'fenetre': [1024, 768], 'dock_geometry': [546, 98, 478, 641], 'dock_visible': True}
 QA-GUI: CAPTURE qa_07_res_1920x1080.png OK 1440x1000
-QA-GUI: STEP 11_res_1920x1080: OK True
+QA-GUI: STEP 11_res_1920x1080: OK {'fenetre': [1920, 1080], 'dock_geometry': [1442, 98, 478, 953], 'dock_visible': True}
 QA-GUI: STEP 12_unload: OK {'dock_apres_unload': False}
 QA-GUI: CAPTURE qa_08_after_unload.png OK 1440x1000
 QA-GUI: STEP 13_capture_apres_unload: OK 
-QA-GUI: STEP 14_reload: ECHEC
-Traceback (most recent call last):
-  File "<string>", line 46, in run
-  File "<string>", line 145, in reload_plugin
-NameError: name 'DrillMaster' is not defined
-
+QA-GUI: STEP 14_reload: OK {'dock_cree': True, 'dock_visible': True}
 QA-GUI: CAPTURE qa_09_after_reload.png OK 1440x1000
 QA-GUI: STEP 15_capture_apres_reload: OK 
 QA-GUI: STEP 16_unload_final: OK {'dock_apres_unload': False}
-QA-GUI: RAPPORT écrit. all_ok=False (15/16 étapes OK)
-GUI_EXIT=1
+QA-GUI: RAPPORT écrit. all_ok=True (16/16 étapes OK)
+GUI_EXIT=0

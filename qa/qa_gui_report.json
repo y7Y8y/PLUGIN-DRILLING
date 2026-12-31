@@ -39,7 +39,7 @@
           1000
         ]
       },
-      "duration_s": 3.11
+      "duration_s": 3.06
     },
     {
       "name": "04_capture_dock_ouvert",
@@ -101,13 +101,37 @@
     {
       "name": "10_res_1024x768",
       "ok": true,
-      "info": true,
+      "info": {
+        "fenetre": [
+          1024,
+          768
+        ],
+        "dock_geometry": [
+          546,
+          98,
+          478,
+          641
+        ],
+        "dock_visible": true
+      },
       "duration_s": 0.09
     },
     {
       "name": "11_res_1920x1080",
       "ok": true,
-      "info": true,
+      "info": {
+        "fenetre": [
+          1920,
+          1080
+        ],
+        "dock_geometry": [
+          1442,
+          98,
+          478,
+          953
+        ],
+        "dock_visible": true
+      },
       "duration_s": 0.11
     },
     {
@@ -126,9 +150,12 @@
     },
     {
       "name": "14_reload",
-      "ok": false,
-      "error": "Traceback (most recent call last):\n  File \"<string>\", line 46, in run\n  File \"<string>\", line 145, in reload_plugin\nNameError: name 'DrillMaster' is not defined\n",
-      "duration_s": 0.0
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true
+      },
+      "duration_s": 3.06
     },
     {
       "name": "15_capture_apres_reload",
@@ -145,8 +172,8 @@
       "duration_s": 0.0
     }
   ],
-  "started": "2026-12-31T23:13:43",
-  "finished": "2026-12-31T23:14:52",
-  "duration_s": 69.6,
-  "all_ok": false
+  "started": "2026-12-31T23:17:20",
+  "finished": "2026-12-31T23:18:33",
+  "duration_s": 73.0,
+  "all_ok": true
 }

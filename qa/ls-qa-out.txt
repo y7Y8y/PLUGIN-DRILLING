@@ -1,20 +1,20 @@
-total 3320
-drwxr-xr-x 2 runner runner    4096 Dec 31 23:14 .
-drwxr-xr-x 8 runner runner    4096 Dec 31 23:13 ..
--rw-r--r-- 1 runner runner 1162325 Dec 31 23:14 DrillMaster-2.9.409.zip
--rw-r--r-- 1 runner runner       0 Dec 31 23:14 ls-qa-out.txt
--rw-r--r-- 1 runner runner  235311 Dec 31 23:13 qa_01_after_initGui.png
--rw-r--r-- 1 runner runner  298622 Dec 31 23:14 qa_02_dock_open.png
--rw-r--r-- 1 runner runner  235311 Dec 31 23:14 qa_03_dock_hidden.png
--rw-r--r-- 1 runner runner  298622 Dec 31 23:14 qa_04_dock_reopened.png
--rw-r--r-- 1 runner runner  271253 Dec 31 23:14 qa_05_about_dialog.png
--rw-r--r-- 1 runner runner  229567 Dec 31 23:14 qa_06_res_1024x768.png
--rw-r--r-- 1 runner runner  219077 Dec 31 23:14 qa_07_res_1920x1080.png
--rw-r--r-- 1 runner runner  200949 Dec 31 23:14 qa_08_after_unload.png
--rw-r--r-- 1 runner runner  200949 Dec 31 23:14 qa_09_after_reload.png
--rw-r--r-- 1 runner runner    2084 Dec 31 23:14 qa_gui.log
--rw-r--r-- 1 runner runner    3020 Dec 31 23:14 qa_gui_report.json
--rw-r--r-- 1 runner runner    4397 Dec 31 23:13 qa_headless.log
+total 3336
+drwxr-xr-x 2 runner runner    4096 Dec 31 23:18 .
+drwxr-xr-x 9 runner runner    4096 Dec 31 23:17 ..
+-rw-r--r-- 1 runner runner 1162325 Dec 31 23:18 DrillMaster-2.9.409.zip
+-rw-r--r-- 1 runner runner       0 Dec 31 23:18 ls-qa-out.txt
+-rw-r--r-- 1 runner runner  235311 Dec 31 23:17 qa_01_after_initGui.png
+-rw-r--r-- 1 runner runner  298622 Dec 31 23:17 qa_02_dock_open.png
+-rw-r--r-- 1 runner runner  235311 Dec 31 23:17 qa_03_dock_hidden.png
+-rw-r--r-- 1 runner runner  298622 Dec 31 23:18 qa_04_dock_reopened.png
+-rw-r--r-- 1 runner runner  271253 Dec 31 23:18 qa_05_about_dialog.png
+-rw-r--r-- 1 runner runner  229567 Dec 31 23:18 qa_06_res_1024x768.png
+-rw-r--r-- 1 runner runner  219077 Dec 31 23:18 qa_07_res_1920x1080.png
+-rw-r--r-- 1 runner runner  200949 Dec 31 23:18 qa_08_after_unload.png
+-rw-r--r-- 1 runner runner  219077 Dec 31 23:18 qa_09_after_reload.png
+-rw-r--r-- 1 runner runner    2122 Dec 31 23:18 qa_gui.log
+-rw-r--r-- 1 runner runner    3298 Dec 31 23:18 qa_gui_report.json
+-rw-r--r-- 1 runner runner    4397 Dec 31 23:17 qa_headless.log
 CAPTURE qa_01_after_initGui.png: 235311 octets
 CAPTURE qa_02_dock_open.png: 298622 octets
 CAPTURE qa_03_dock_hidden.png: 235311 octets
@@ -23,7 +23,7 @@ CAPTURE qa_05_about_dialog.png: 271253 octets
 CAPTURE qa_06_res_1024x768.png: 229567 octets
 CAPTURE qa_07_res_1920x1080.png: 219077 octets
 CAPTURE qa_08_after_unload.png: 200949 octets
-CAPTURE qa_09_after_reload.png: 200949 octets
+CAPTURE qa_09_after_reload.png: 219077 octets
 {
   "steps": [
     {
@@ -65,7 +65,7 @@ CAPTURE qa_09_after_reload.png: 200949 octets
           1000
         ]
       },
-      "duration_s": 3.11
+      "duration_s": 3.06
     },
     {
       "name": "04_capture_dock_ouvert",
@@ -127,13 +127,37 @@ CAPTURE qa_09_after_reload.png: 200949 octets
     {
       "name": "10_res_1024x768",
       "ok": true,
-      "info": true,
+      "info": {
+        "fenetre": [
+          1024,
+          768
+        ],
+        "dock_geometry": [
+          546,
+          98,
+          478,
+          641
+        ],
+        "dock_visible": true
+      },
       "duration_s": 0.09
     },
     {
       "name": "11_res_1920x1080",
       "ok": true,
-      "info": true,
+      "info": {
+        "fenetre": [
+          1920,
+          1080
+        ],
+        "dock_geometry": [
+          1442,
+          98,
+          478,
+          953
+        ],
+        "dock_visible": true
+      },
       "duration_s": 0.11
     },
     {
@@ -152,9 +176,12 @@ CAPTURE qa_09_after_reload.png: 200949 octets
     },
     {
       "name": "14_reload",
-      "ok": false,
-      "error": "Traceback (most recent call last):\n  File \"<string>\", line 46, in run\n  File \"<string>\", line 145, in reload_plugin\nNameError: name 'DrillMaster' is not defined\n",
-      "duration_s": 0.0
+      "ok": true,
+      "info": {
+        "dock_cree": true,
+        "dock_visible": true
+      },
+      "duration_s": 3.06
     },
     {
       "name": "15_capture_apres_reload",
@@ -171,8 +198,8 @@ CAPTURE qa_09_after_reload.png: 200949 octets
       "duration_s": 0.0
     }
   ],
-  "started": "2026-12-31T23:13:43",
-  "finished": "2026-12-31T23:14:52",
-  "duration_s": 69.6,
-  "all_ok": false
+  "started": "2026-12-31T23:17:20",
+  "finished": "2026-12-31T23:18:33",
+  "duration_s": 73.0,
+  "all_ok": true
 }

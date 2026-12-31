@@ -57,13 +57,18 @@ jobs:
           echo "HEADLESS_EXIT=${PIPESTATUS[0]}" | tee -a qa-out/qa_headless.log
           set -e
 
-      - name: QA GUI — parcours utilisateur réel sous Xvfb
+      - name: QA GUI — parcours utilisateur réel, 3 résolutions d'écran
         run: |
           set +e
-          timeout 300 xvfb-run -a -s "-screen 0 1440x1000x24" \
-            dbus-run-session -- qgis --code scripts/qa_gui_driver.py --noversioncheck \
-            2>&1 | tee qa-out/qa_gui.log
-          echo "GUI_EXIT=${PIPESTATUS[0]}" | tee -a qa-out/qa_gui.log
+          for res in 1440x1000 1024x768 1920x1080; do
+            sub="qa-out/res_${res}"
+            mkdir -p "$sub"
+            echo "===== RÉSOLUTION $res =====" | tee -a qa-out/qa_gui.log
+            QA_OUT="$sub" timeout 300 xvfb-run -a -s "-screen 0 ${res}x24" \
+              dbus-run-session -- qgis --code scripts/qa_gui_driver.py --noversioncheck \
+              2>&1 | tee -a "qa-out/qa_gui_${res}.log"
+            echo "GUI_EXIT_${res}=${PIPESTATUS[0]}" | tee -a qa-out/qa_gui.log
+          done
           set -e
 
       - name: Construction du ZIP livrable
@@ -75,11 +80,13 @@ jobs:
       - name: Validation des preuves
         if: always()
         run: |
-          ls -la qa-out/ | tee qa-out/ls-qa-out.txt
-          for f in qa-out/qa_0*.png; do
-            [ -f "$f" ] && echo "CAPTURE $(basename $f): $(stat -c%s $f) octets" | tee -a qa-out/ls-qa-out.txt
+          ls -laR qa-out/ | tee qa-out/ls-qa-out.txt
+          find qa-out -name "*.png" | sort | while read -r f; do
+            echo "CAPTURE $f: $(stat -c%s "$f") octets" | tee -a qa-out/ls-qa-out.txt
           done
-          [ -f qa-out/qa_gui_report.json ] && cat qa-out/qa_gui_report.json | tee -a qa-out/ls-qa-out.txt
+          for r in qa-out/res_*/qa_gui_report.json; do
+            [ -f "$r" ] && { echo "== $r =="; cat "$r"; } | tee -a qa-out/ls-qa-out.txt
+          done
 
       - name: Remontée des preuves (branche qa-artifacts, dossier qa/)
         if: always()
