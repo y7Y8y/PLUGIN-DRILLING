@@ -62,12 +62,7 @@ jobs:
               echo "MODE=docker" > poc-out/mode.txt
               # Résolution dynamique du tag (les tags 'release' ne sont pas stables)
               curl -s "https://hub.docker.com/v2/repositories/qgis/qgis/tags?page_size=100" -o /tmp/tags.json
-              TAG=$(python3 -c "
-import json
-tags = [t['name'] for t in json.load(open('/tmp/tags.json'))['results']]
-pref = [t for t in tags if t in ('release', 'latest')] or [t for t in tags if t.startswith('final-')]
-print(pref[0] if pref else (tags[0] if tags else ''))
-")
+              TAG=$(python3 scripts/pick_docker_tag.py /tmp/tags.json)
               echo "DOCKER_TAG=$TAG" | tee poc-out/docker.env
               echo "tags disponibles (extrait):" && head -c 600 /tmp/tags.json
               docker pull "qgis/qgis:$TAG"
