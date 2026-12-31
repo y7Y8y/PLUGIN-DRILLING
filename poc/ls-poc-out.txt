@@ -1,13 +1,14 @@
-total 148
-drwxr-xr-x 2 runner runner  4096 Dec 31 22:58 .
-drwxr-xr-x 7 runner runner  4096 Dec 31 22:57 ..
--rw-r--r-- 1 runner runner 95391 Dec 31 22:58 log-apt.txt
--rw-r--r-- 1 runner runner    57 Dec 31 22:58 log-env.txt
--rw-r--r-- 1 runner runner   466 Dec 31 22:58 log-gui.txt
--rw-r--r-- 1 runner runner    72 Dec 31 22:58 log-render.txt
--rw-r--r-- 1 runner runner     0 Dec 31 22:58 ls-poc-out.txt
--rw-r--r-- 1 runner runner     9 Dec 31 22:58 mode.txt
--rw-r--r-- 1 runner runner 23784 Dec 31 22:58 poc_render.png
--rw-r--r-- 1 runner runner    83 Dec 31 22:58 qgis-version.txt
-PREUVE poc_render.png : PRÉSENTE (23784 octets)
-PREUVE poc_gui.png : ABSENTE
+total 284
+drwxr-xr-x 2 runner runner   4096 Dec 31 23:00 .
+drwxr-xr-x 7 runner runner   4096 Dec 31 22:59 ..
+-rw-r--r-- 1 runner runner  95391 Dec 31 23:00 log-apt.txt
+-rw-r--r-- 1 runner runner     57 Dec 31 23:00 log-env.txt
+-rw-r--r-- 1 runner runner    324 Dec 31 23:00 log-gui.txt
+-rw-r--r-- 1 runner runner     72 Dec 31 23:00 log-render.txt
+-rw-r--r-- 1 runner runner      0 Dec 31 23:00 ls-poc-out.txt
+-rw-r--r-- 1 runner runner      9 Dec 31 23:00 mode.txt
+-rw-r--r-- 1 runner runner 137011 Dec 31 23:00 poc_gui.png
+-rw-r--r-- 1 runner runner  24319 Dec 31 23:00 poc_render.png
+-rw-r--r-- 1 runner runner     83 Dec 31 23:00 qgis-version.txt
+PREUVE poc_render.png : PRÉSENTE (24319 octets)
+PREUVE poc_gui.png : PRÉSENTE (137011 octets)

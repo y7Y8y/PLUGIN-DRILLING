@@ -8,3 +8,6 @@ data/
 
 # Sorties de rendu (PNG, PDF, GPKG intermédiaires)
 outputs/
+
+# Copie locale des preuves CI (la référence est la branche qa-artifacts)
+poc/
