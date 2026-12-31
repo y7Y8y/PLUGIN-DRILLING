@@ -59,7 +59,10 @@ try:
             ext.yMaximum() + 0.3,
         )
     )
-    canvas.setBackgroundColor(QColor(207, 232, 245))
+    if hasattr(canvas, "setCanvasColor"):
+        canvas.setCanvasColor(QColor(207, 232, 245))  # QGIS >= 3.4x
+    elif hasattr(canvas, "setBackgroundColor"):
+        canvas.setBackgroundColor(QColor(207, 232, 245))  # anciennes versions
     canvas.refresh()
     print("POC-GUI: couche chargee, canvas pret", flush=True)
 

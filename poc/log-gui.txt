@@ -1,8 +1,9 @@
 D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
 D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
 POC-GUI: script demarre
+POC-GUI: fenetre principale obtenue
 Traceback (most recent call last):
-  File "<string>", line 27, in <module>
-NameError: name 'iface' is not defined
+  File "<string>", line 62, in <module>
+AttributeError: 'QgsMapCanvas' object has no attribute 'setBackgroundColor'. Did you mean: 'setBackgroundRole'?
 POC-GUI: ECHEC script
 GUI_EXIT=1
