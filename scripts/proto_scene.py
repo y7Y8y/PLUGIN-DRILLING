@@ -141,7 +141,7 @@ class SectionView(QWidget):
                 p.drawEllipse(c, 5 if sel else 3.5, 5 if sel else 3.5)
                 p.setPen(QColor(SIGNAL if sel else MED))
                 p.setFont(QFont("Inter", 9, QFont.Bold if sel else QFont.Normal))
-                p.drawText(c.x() - 10, c.y() - 10, hr["id"])
+                p.drawText(int(c.x()) - 10, int(c.y()) - 10, hr["id"])
 
             # échelle + légende section
             p.setPen(QColor(INK))

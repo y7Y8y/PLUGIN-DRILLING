@@ -1,4 +1,13 @@
-D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
-D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
-Warning: QPaintDevice: Cannot destroy paint device that is being painted
-PROTO_EXIT=124
+Traceback (most recent call last):
+  File "/home/runner/work/PLUGIN-DRILLING/PLUGIN-DRILLING/scripts/proto_scene.py", line 144, in paintEvent
+    p.drawText(c.x() - 10, c.y() - 10, hr["id"])
+TypeError: arguments did not match any overloaded call:
+  drawText(self, p: Union[QPointF, QPoint], s: Optional[str]): argument 1 has unexpected type 'float'
+  drawText(self, rectangle: QRectF, flags: int, text: Optional[str]): argument 1 has unexpected type 'float'
+  drawText(self, rectangle: QRect, flags: int, text: Optional[str]): argument 1 has unexpected type 'float'
+  drawText(self, rectangle: QRectF, text: Optional[str], option: QTextOption = QTextOption()): argument 1 has unexpected type 'float'
+  drawText(self, p: QPoint, s: Optional[str]): argument 1 has unexpected type 'float'
+  drawText(self, x: int, y: int, width: int, height: int, flags: int, text: Optional[str]): argument 1 has unexpected type 'float'
+  drawText(self, x: int, y: int, s: Optional[str]): argument 1 has unexpected type 'float'
+PROTO: RENDU OK 1180 x 780
+PROTO_EXIT=0
