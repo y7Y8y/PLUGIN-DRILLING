@@ -145,6 +145,16 @@ body.show-anno .anno-legend{display:block}
 .status{position:fixed;left:56px;right:0;bottom:0;height:24px;background:var(--brand);color:var(--dim);display:flex;align-items:center;gap:18px;padding:0 16px;font-size:11px;z-index:50}
 .status .k{color:var(--signal)}
 .status .spacer{flex:1}
+/* ---------- palette de commandes ⌘K (divulgation progressive) ---------- */
+.palette{position:fixed;inset:0;background:rgba(23,29,34,.45);display:none;place-items:start center;padding-top:14vh;z-index:80}
+.palette.on{display:grid}
+.palette .box{width:520px;max-width:92vw;background:var(--card);border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.4);overflow:hidden}
+.palette input{width:100%;border:none;outline:none;padding:16px 18px;font-size:15px;font-family:inherit;color:var(--text);border-bottom:1px solid var(--line)}
+.palette .list{max-height:320px;overflow:auto;padding:6px}
+.palette .cmd{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+.palette .cmd:hover,.palette .cmd.sel{background:var(--soft)}
+.palette .cmd svg{width:16px;height:16px;stroke:var(--med);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.palette .grp{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--light);padding:8px 12px 3px}
 </style>
 </head>
 <body>
@@ -279,7 +289,8 @@ body.show-anno .anno-legend{display:block}
 <!-- ============ INSPECTEUR ============ -->
 <aside class="inspector" id="inspector">
   <button class="x" data-close>✕</button>
-  <header><h2 id="insName">F-03</h2><div class="sub" id="insMeta"></div></header>
+  <header><h2 id="insName">F-03</h2><div class="sub" id="insMeta"></div>
+    <button id="insToggle" class="stbtn" style="width:auto;padding:2px 9px;font-size:11px;border:1px solid var(--line-d);border-radius:7px">Exclure</button></header>
   <div class="body">
     <div class="logcol" id="insLog"></div>
     <div class="loglabels" id="insLabels"></div>
@@ -329,6 +340,13 @@ body.show-anno .anno-legend{display:block}
   <span>DMScene ↔ DMProject · synchronisés</span>
 </div>
 
+<div class="palette" id="palette">
+  <div class="box">
+    <input id="palInput" placeholder="Rechercher une commande… (Coupe, Couches, Exporter, Forages…)" autocomplete="off">
+    <div class="list" id="palList"></div>
+  </div>
+</div>
+
 <script>
 "use strict";
 /* ================= glyphes (transcrits de ui/glyphs.py) ================= */
@@ -347,6 +365,7 @@ const G = {
   redo:'<path d="M10 3 L13 6 L10 9"/><path d="M13 6 L6 6 L3 9 L6 13 L9 13"/>',
   arch:'<rect x="2" y="3" width="12" height="2.5" rx="1"/><rect x="2" y="6.75" width="12" height="2.5" rx="1"/><rect x="2" y="10.5" width="12" height="2.5" rx="1"/>',
   eye:'<path d="M1 8 C4 3 12 3 15 8 C12 13 4 13 1 8 Z"/><circle cx="8" cy="8" r="2.2"/>',
+  menu:'<line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/>',
 };
 const svg = n => `<svg viewBox="0 0 16 16">${G[n]}</svg>`;
 
@@ -385,10 +404,12 @@ const SHEETS=[["data","Données"],["holes","Forages"],["tracks","Couches"],["dis
 function buildRail(){
   document.getElementById("railViews").innerHTML=VIEWS.map(([g,n])=>
     `<button class="gbtn ${state.view==="v"+g?"on":""}" data-view="v${g}" data-name="${n}">${svg(g)}<span class="lbl">${n}</span></button>`).join("");
-  document.getElementById("railSheets").innerHTML=SHEETS.map(([g,n])=>
-    `<button class="gbtn" data-sheet="sheet-${g==="display"?"style":g}" data-name="${n}">${svg(g)}<span class="lbl">${n}</span></button>`).join("");
+  document.getElementById("railSheets").innerHTML=
+    `<button class="gbtn" data-sheet="sheet-tracks" data-name="Couches">${svg("tracks")}<span class="lbl">Couches</span></button>`+
+    `<button class="gbtn" id="paletteBtn" data-name="Commandes ⌘K">${svg("menu")}<span class="lbl">Commandes ⌘K</span></button>`;
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
   document.querySelectorAll("[data-sheet]").forEach(b=>b.onclick=()=>toggleSheet(b.dataset.sheet));
+  document.getElementById("paletteBtn").onclick=openPalette;
 }
 function setView(v){
   state.view=v;
@@ -490,6 +511,10 @@ function openInspector(){
     `<i style="flex:${b-a};background:${LITHO[code]}" title="${code}"></i>`).join("");
   lab.innerHTML=h.litho.map(([a,b,code])=>`<span>${code} · ${a}–${b} m</span>`).join("")+
     h.assay.map(([a,b])=>`<span style="color:${C.signal}">minéralisation ${a}–${b} m</span>`).join("");
+  const tg=document.getElementById("insToggle");
+  const sync=()=>{tg.textContent=h.inc===false?"Inclure":"Exclure";tg.style.color=h.inc===false?C.ok:C.bad;};
+  tg.onclick=()=>{h.inc=h.inc===false;sync();renderHoles();status();draw();};
+  sync();
   document.getElementById("inspector").classList.add("on");
 }
 
@@ -643,6 +668,49 @@ function status(){
   document.getElementById("stHoles").textContent=`${inc} / ${HOLES.length} inclus`;
   document.getElementById("stLayers").textContent=`${LAYERS.filter(l=>l.visible).length} / ${LAYERS.length} visibles`;
 }
+/* ================= palette de commandes ⌘K ================= */
+const CMDS=[
+  {g:"Vues",n:"Coupe 2D",k:"section",run:()=>setView("v2d")},
+  {g:"Vues",n:"Vue 3D",k:"geology",run:()=>setView("v3d")},
+  {g:"Vues",n:"Carte",k:"topo",run:()=>setView("vmap")},
+  {g:"Vues",n:"Architecture",k:"arch",run:()=>setView("varch")},
+  {g:"Panneaux",n:"Données",k:"data",run:()=>toggleSheet("sheet-data")},
+  {g:"Panneaux",n:"Forages — inclusion",k:"holes",run:()=>toggleSheet("sheet-holes")},
+  {g:"Panneaux",n:"Couches de la scène",k:"tracks",run:()=>toggleSheet("sheet-layers")},
+  {g:"Panneaux",n:"TrackStyle (pistes)",k:"display",run:()=>toggleSheet("sheet-style")},
+  {g:"Panneaux",n:"Légende",k:"legend",run:()=>toggleSheet("sheet-legend")},
+  {g:"Actions",n:"Exporter la coupe…",k:"data",run:()=>{modal.classList.add("on");drawPrev();}},
+  {g:"Actions",n:"Basculer les annotations",k:"done",run:()=>{const on=document.body.classList.toggle("show-anno");document.getElementById("annoBtn").classList.toggle("on",on);}},
+];
+let palSel=0;
+function openPalette(){document.getElementById("palette").classList.add("on");
+  document.getElementById("palInput").value="";palSel=0;renderPalette("");
+  setTimeout(()=>document.getElementById("palInput").focus(),0);}
+function closePalette(){document.getElementById("palette").classList.remove("on");}
+function renderPalette(q){
+  q=q.toLowerCase();const list=document.getElementById("palList");
+  const items=CMDS.filter(c=>c.n.toLowerCase().includes(q));
+  palSel=Math.min(palSel,Math.max(0,items.length-1));
+  let html="",lastG="";
+  items.forEach((c,i)=>{if(c.g!==lastG){html+=`<div class="grp">${c.g}</div>`;lastG=c.g;}
+    html+=`<div class="cmd ${i===palSel?"sel":""}" data-i="${i}">${svg(c.k)}<span>${c.n}</span></div>`;});
+  list.innerHTML=html||`<div class="grp">Aucune commande</div>`;
+  list.querySelectorAll(".cmd").forEach(el=>el.onclick=()=>{items[+el.dataset.i].run();closePalette();});
+  list._items=items;
+}
+document.getElementById("palInput").oninput=e=>{palSel=0;renderPalette(e.target.value);};
+document.getElementById("palInput").onkeydown=e=>{
+  const items=document.getElementById("palList")._items||[];
+  if(e.key==="ArrowDown"){e.preventDefault();palSel=Math.min(items.length-1,palSel+1);renderPalette(document.getElementById("palInput").value);}
+  else if(e.key==="ArrowUp"){e.preventDefault();palSel=Math.max(0,palSel-1);renderPalette(document.getElementById("palInput").value);}
+  else if(e.key==="Enter"&&items[palSel]){items[palSel].run();closePalette();}
+  else if(e.key==="Escape"){closePalette();}
+};
+document.getElementById("palette").onclick=e=>{if(e.target.id==="palette")closePalette();};
+window.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
+    document.getElementById("palette").classList.contains("on")?closePalette():openPalette();}
+});
 buildRail();renderSources();renderHoles();renderLayers();renderLegend();status();setView("v2d");
 </script>
 </body>
