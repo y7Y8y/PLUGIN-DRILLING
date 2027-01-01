@@ -1,0 +1,4 @@
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+Warning: QPaintDevice: Cannot destroy paint device that is being painted
+PROTO_EXIT=124

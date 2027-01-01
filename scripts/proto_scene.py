@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from qgis.PyQt.QtCore import QPointF, QRectF, Qt, QTimer
+from qgis.PyQt.QtCore import QEventLoop, QPointF, QRectF, Qt, QTimer
 from qgis.PyQt.QtGui import QBrush, QColor, QFont, QIcon, QPainter, QPen
 from qgis.PyQt.QtWidgets import (
     QApplication, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
@@ -240,21 +240,24 @@ def build():
 def main():
     try:
         win = build()
-
-        def shot():
-            try:
-                pix = QApplication.primaryScreen().grabWindow(0)
-                ok = pix.save(os.path.join(OUT, "proto_scene.png"))
-                print("PROTO: CAPTURE", "OK" if ok else "ECHEC",
-                      pix.width(), "x", pix.height(), flush=True)
-            except Exception:
-                traceback.print_exc()
-            QTimer.singleShot(600, lambda: os._exit(0))
-
-        QTimer.singleShot(5000, shot)
+        # Boucle d'événements LOCALE bornée : garantit que Qt peint la fenêtre
+        # avant la capture, sans dépendre de la boucle de QGIS (--code).
+        loop = QEventLoop()
+        QTimer.singleShot(4000, loop.quit)
+        loop.exec_()
+        QApplication.processEvents()
+        ok = False
+        try:
+            pix = QApplication.primaryScreen().grabWindow(0)
+            ok = pix.save(os.path.join(OUT, "proto_scene.png"))
+            print("PROTO: CAPTURE", "OK" if ok else "ECHEC",
+                  pix.width(), "x", pix.height(), flush=True)
+        except Exception:
+            traceback.print_exc()
+        os._exit(0 if ok else 1)
     except Exception:
         traceback.print_exc()
-        QTimer.singleShot(500, lambda: os._exit(1))
+        os._exit(1)
 
 
 main()
