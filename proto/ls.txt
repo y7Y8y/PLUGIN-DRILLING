@@ -1,5 +1,5 @@
 total 12
-drwxr-xr-x  2 runner runner 4096 Jan  1 00:30 .
-drwxr-xr-x 10 runner runner 4096 Jan  1 00:28 ..
--rw-r--r--  1 runner runner    0 Jan  1 00:30 ls.txt
--rw-r--r--  1 runner runner  274 Jan  1 00:30 proto.log
+drwxr-xr-x  2 runner runner 4096 Jan  1 00:35 .
+drwxr-xr-x 11 runner runner 4096 Jan  1 00:33 ..
+-rw-r--r--  1 runner runner    0 Jan  1 00:35 ls.txt
+-rw-r--r--  1 runner runner  274 Jan  1 00:35 proto.log

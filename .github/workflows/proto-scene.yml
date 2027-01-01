@@ -31,17 +31,15 @@ jobs:
             printf 'Types: deb\nURIs: https://qgis.org/debian\nSuites: noble\nArchitectures: amd64\nComponents: main\nSigned-By: /etc/apt/keyrings/qgis-archive-keyring.gpg\n' \
               | sudo tee /etc/apt/sources.list.d/qgis.sources
             sudo apt-get update
-            sudo apt-get install -y --no-install-recommends qgis python3-qgis xvfb dbus
+            sudo apt-get install -y --no-install-recommends qgis python3-qgis
             qgis --version
           } 2>&1 | tee install.log
 
-      - name: Prototype Qt réel sous Xvfb
+      - name: Rendu Qt hors-écran du prototype (déterministe)
         run: |
           mkdir -p qa-out
           set +e
-          timeout 120 xvfb-run -a -s "-screen 0 1280x860x24" \
-            dbus-run-session -- qgis --code scripts/proto_scene.py --noversioncheck \
-            2>&1 | tee qa-out/proto.log
+          QT_QPA_PLATFORM=offscreen python3 scripts/proto_scene.py 2>&1 | tee qa-out/proto.log
           echo "PROTO_EXIT=${PIPESTATUS[0]}" | tee -a qa-out/proto.log
           set -e
 
